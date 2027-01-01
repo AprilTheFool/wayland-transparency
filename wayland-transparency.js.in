@@ -1,0 +1,21 @@
+// @description Makes Discord's window transparent on Wayland, so a theme's translucent background shows the desktop. Restart Discord after turning it on.
+// @version 1.0.0
+// @author April
+// @platform linux-x86_64, linux-aarch64
+// @permissions native
+
+// https://github.com/AprilTheFool
+// install.sh copies the library into Sunbird's native folder under its SHA-256, where
+// load() finds it, so this URL is never fetched. A rebuild changes the hash: run install.sh
+// again and reinstall this file.
+const SHA256 = "@SHA256@";
+const URL = `https://wayland-transparency.invalid/${SHA256}.so`;
+
+if (!phoenix.native) {
+   phoenix.log.warn("native code not allowed yet: accept the dialog, then restart Discord");
+} else {
+   phoenix.native.load(URL, SHA256).then(
+      () => phoenix.log.info("library loaded"),
+      err => phoenix.log.error(`couldn't load the library (${err}); run install.sh again`),
+   );
+}
