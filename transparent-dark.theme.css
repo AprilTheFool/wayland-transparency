@@ -1,7 +1,7 @@
 /**
  * @name Transparent Dark
  * @author April
- * @version 1.0.0
+ * @version 1.1.0
  * @description Dark theme with a transparent background, for the wayland-transparency plugin. Keeps Discord's accent colours.
  * @website https://github.com/AprilTheFool/wayland-transparency
  * @param opacity number 0.9 0..1 Background opacity
@@ -12,20 +12,22 @@
  * Menus, popups, modals and inputs stay solid so they stay readable. */
 
 :root, .theme-dark, .theme-light, .visual-refresh {
-  /* see-through: the window's own surfaces */
-  --background-base-lowest: rgba(0,0,0, var(--param-opacity)) !important;
-  --background-base-lower: rgba(8,8,8, var(--param-opacity)) !important;
-  --background-base-low: rgba(8,8,8, var(--param-opacity)) !important;
-  --background-primary: rgba(8,8,8, var(--param-opacity)) !important;
-  --background-secondary: rgba(0,0,0, var(--param-opacity)) !important;
-  --background-tertiary: rgba(0,0,0, var(--param-opacity)) !important;
-  --background-secondary-alt: rgba(16,16,16, var(--param-opacity)) !important;
-  --chat-background-default: rgba(8,8,8, var(--param-opacity)) !important;
-  --home-background: rgba(8,8,8, var(--param-opacity)) !important;
-  --bg-base-primary: rgba(8,8,8, var(--param-opacity)) !important;
-  --bg-base-secondary: rgba(0,0,0, var(--param-opacity)) !important;
-  --bg-base-tertiary: rgba(0,0,0, var(--param-opacity)) !important;
-  --bg-overlay-chat: rgba(8,8,8, var(--param-opacity)) !important;
+  /* see-through: every window surface is clear here. Phoenix paints these colours on
+     several nested panels, so a tint on them stacks into different shades; the tint is
+     painted once instead, on #workspace, at the end of this file. */
+  --background-base-lowest: transparent !important;
+  --background-base-lower: transparent !important;
+  --background-base-low: transparent !important;
+  --background-primary: transparent !important;
+  --background-secondary: transparent !important;
+  --background-tertiary: transparent !important;
+  --background-secondary-alt: transparent !important;
+  --chat-background-default: transparent !important;
+  --home-background: transparent !important;
+  --bg-base-primary: transparent !important;
+  --bg-base-secondary: transparent !important;
+  --bg-base-tertiary: transparent !important;
+  --bg-overlay-chat: transparent !important;
   --background-modifier-hover: rgba(21,21,21, var(--param-opacity)) !important;
   --background-modifier-active: rgba(32,32,32, var(--param-opacity)) !important;
   --background-modifier-selected: rgba(32,32,32, var(--param-opacity)) !important;
@@ -67,3 +69,7 @@
   --scrollbar-thin-thumb: #505050 !important;
   --scrollbar-auto-track: transparent !important;
 }
+
+/* Sunbird element rule: the one tinted layer behind the whole window (title bar,
+ * server list, sidebar, chat), so every part gets the same shade. */
+#workspace { background: rgba(0,0,0, var(--param-opacity)); }

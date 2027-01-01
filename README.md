@@ -20,6 +20,12 @@ cd wayland-transparency
 2. Accept the native code dialog, then restart Discord when asked.
 3. In **Sunbird → Themes**, pick **Transparent Dark**. Its gear sets the background opacity (default 0.9).
 
-`install.sh` puts the theme in Sunbird's themes folder. To use your own theme instead, give its background colours alpha, as `transparent-dark.theme.css` does.
+`install.sh` puts the theme in Sunbird's themes folder. To use your own theme instead, make its window background colours `transparent` and paint the tint once with a Sunbird element rule, as `transparent-dark.theme.css` does:
+
+```css
+#workspace { background: rgba(0,0,0, var(--param-opacity)); }
+```
+
+Giving the background colours alpha directly also works, but Phoenix paints them on several nested panels, so the alpha stacks and the chat and sidebar come out darker than the title bar and server list.
 
 After rebuilding, run `./install.sh` again and reinstall the `.js` file: the plugin pins the library's hash.
