@@ -1,0 +1,69 @@
+/**
+ * @name Transparent Dark
+ * @author April
+ * @version 1.0.0
+ * @description Dark theme with a transparent background, for the wayland-transparency plugin. Keeps Discord's accent colours.
+ * @website https://github.com/AprilTheFool/wayland-transparency
+ * @param opacity number 0.9 0..1 Background opacity
+ **/
+
+/* https://github.com/AprilTheFool
+ * Window backgrounds use the opacity setting (gear next to this theme in Sunbird -> Themes).
+ * Menus, popups, modals and inputs stay solid so they stay readable. */
+
+:root, .theme-dark, .theme-light, .visual-refresh {
+  /* see-through: the window's own surfaces */
+  --background-base-lowest: rgba(0,0,0, var(--param-opacity)) !important;
+  --background-base-lower: rgba(8,8,8, var(--param-opacity)) !important;
+  --background-base-low: rgba(8,8,8, var(--param-opacity)) !important;
+  --background-primary: rgba(8,8,8, var(--param-opacity)) !important;
+  --background-secondary: rgba(0,0,0, var(--param-opacity)) !important;
+  --background-tertiary: rgba(0,0,0, var(--param-opacity)) !important;
+  --background-secondary-alt: rgba(16,16,16, var(--param-opacity)) !important;
+  --chat-background-default: rgba(8,8,8, var(--param-opacity)) !important;
+  --home-background: rgba(8,8,8, var(--param-opacity)) !important;
+  --bg-base-primary: rgba(8,8,8, var(--param-opacity)) !important;
+  --bg-base-secondary: rgba(0,0,0, var(--param-opacity)) !important;
+  --bg-base-tertiary: rgba(0,0,0, var(--param-opacity)) !important;
+  --bg-overlay-chat: rgba(8,8,8, var(--param-opacity)) !important;
+  --background-modifier-hover: rgba(21,21,21, var(--param-opacity)) !important;
+  --background-modifier-active: rgba(32,32,32, var(--param-opacity)) !important;
+  --background-modifier-selected: rgba(32,32,32, var(--param-opacity)) !important;
+  --background-mod-subtle: rgba(21,21,21, var(--param-opacity)) !important;
+  --background-mod-normal: rgba(32,32,32, var(--param-opacity)) !important;
+  --background-mod-strong: rgba(48,48,48, var(--param-opacity)) !important;
+
+  /* solid: things drawn on top */
+  --background-surface-high: #101010 !important;
+  --background-surface-higher: #101010 !important;
+  --background-surface-highest: #202020 !important;
+  --background-floating: #101010 !important;
+  --background-nested-floating: #101010 !important;
+  --channeltextarea-background: #101010 !important;
+  --modal-background: #101010 !important;
+  --modal-footer-background: #080808 !important;
+  --input-background: #101010 !important;
+
+  --border-subtle: #3a3a3a !important;
+  --border-normal: #3a3a3a !important;
+  --border-strong: #505050 !important;
+  --border-faint: #202020 !important;
+  --text-default: #c8c8c8 !important;
+  --text-normal: #c8c8c8 !important;
+  --text-strong: #ffffff !important;
+  --text-subtle: #a0a0a0 !important;
+  --text-muted: #707070 !important;
+  --header-primary: #ffffff !important;
+  --header-secondary: #a0a0a0 !important;
+  --channels-default: #707070 !important;
+  --interactive-normal: #a0a0a0 !important;
+  --interactive-hover: #c8c8c8 !important;
+  --interactive-active: #ffffff !important;
+  --interactive-muted: #505050 !important;
+  --interactive-text-default: #a0a0a0 !important;
+  --interactive-text-hover: #c8c8c8 !important;
+  --interactive-text-active: #ffffff !important;
+  --scrollbar-auto-thumb: #505050 !important;
+  --scrollbar-thin-thumb: #505050 !important;
+  --scrollbar-auto-track: transparent !important;
+}

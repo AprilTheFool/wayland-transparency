@@ -1,6 +1,6 @@
 # wayland-transparency
 
-A [Sunbird](https://github.com/sunbird-tools/sunbird) plugin that makes Discord Phoenix's window transparent on Wayland, so a theme with translucent background colours shows the desktop behind it.
+A [Sunbird](https://github.com/sunbird-tools/sunbird) plugin that makes Discord Phoenix's window transparent on Wayland, so a theme with translucent background colours shows the desktop behind it. Includes **Transparent Dark**, a theme with an opacity slider.
 
 Phoenix's window is opaque even when its colours aren't. This native plugin asks Vulkan for a swapchain with alpha and drops the window's opaque region, in Discord's main process only.
 
@@ -18,14 +18,8 @@ cd wayland-transparency
 
 1. In Discord, open **Settings → Sunbird**, install `wayland-transparency.js` from a file, and turn it on.
 2. Accept the native code dialog, then restart Discord when asked.
-3. Use a theme whose background colours have alpha, for example:
+3. In **Sunbird → Themes**, pick **Transparent Dark**. Its gear sets the background opacity (default 0.9).
 
-```css
-:root {
-  --background-base-lowest: rgba(0, 0, 0, 0.9) !important;
-  --background-base-lower: rgba(8, 8, 8, 0.9) !important;
-  --background-base-low: rgba(8, 8, 8, 0.9) !important;
-}
-```
+`install.sh` puts the theme in Sunbird's themes folder. To use your own theme instead, give its background colours alpha, as `transparent-dark.theme.css` does.
 
 After rebuilding, run `./install.sh` again and reinstall the `.js` file: the plugin pins the library's hash.
